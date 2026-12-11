@@ -19,14 +19,6 @@ object Num46 { NumSelf =>
     def unsafeRun: (() => Number, (() => Number) => Number)
   }
 
-  trait Num1 {
-    def pre1: ghdmzsk
-  }
-
-  trait Num2 {
-    def pre2: ghdmzsk
-  }
-
   val tail1Num: (() => Number) => Number = tail1 =>
     new Number {
       override def other(

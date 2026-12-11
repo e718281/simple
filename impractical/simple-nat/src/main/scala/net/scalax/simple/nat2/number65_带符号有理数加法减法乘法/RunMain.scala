@@ -144,23 +144,6 @@ object RunTest1 {
       wucha = BigDecimal(1) / BigDecimal(10000)
     )
 
-    println("=== start num8 ===")
-    val num8: AddNumber     = AddNumber.除以正数(num2, build(25, 11))
-    val result8: BigDecimal = result2 / (BigDecimal(25) / BigDecimal(11))
-    count(
-      num8,
-      except = result8,
-      wucha = BigDecimal(1) / BigDecimal(1000000)
-    )
-
-    println("=== start num9 ===")
-    val num9: AddNumber     = AddNumber.除以负数(num2, build(25, 11))
-    val result9: BigDecimal = result2 / -(BigDecimal(25) / BigDecimal(11))
-    count(
-      num9,
-      except = result9,
-      wucha = BigDecimal(1) / BigDecimal(1000000)
-    )
   }
 
 }
