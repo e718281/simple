@@ -2,8 +2,6 @@ package net.scalax.simple
 package nat
 package number46
 
-import ghdmzsk._
-
 object Num46 { NumSelf =>
 
   trait Number {
