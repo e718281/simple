@@ -9,14 +9,14 @@ import scala.util.Random
 object RunTest1 {
   def build: Number = {
     val gen: Long = Random.nextLong()
-    if (gen % 3 == 0 || gen % 3 == 1) Successor(() => build, () => build) else One
+    if (gen % 3 == 0 || gen % 3 == 1) Successor(build, build) else One
   }
 
   def main(arr: Array[String]): Unit = {
     val num1_1: Number =
       Successor(
-        () => Successor(() => Successor(() => Successor(() => Successor(() => One, () => One), () => One), () => One), () => One),
-        () => Successor(() => One, () => Successor(() => One, () => One))
+        Successor(Successor(Successor(Successor(One, One), One), One), One),
+        Successor(One, Successor(One, One))
       )
     val num1_2: Number      = num1_1.minus(One).minus(One).minus(One)
     val num1: DecimalNumber = DecimalNumber(分子 = num1_1, 分母 = num1_2)

@@ -10,20 +10,20 @@ object Num71 { NumSelf =>
     def unsafeRun: Long
   }
 
-  val Successor: (() => Number, () => Number) => Number = (value1, value2) =>
+  val Successor: (Number, Number) => Number = (value1, value2) =>
     new Number {
-      override def minus(other: Number): Number    = Successor(() => Successor(value1, value2), () => other)
-      override def multiply(other: Number): Number = Successor(() => value1().multiply(other), () => value2().multiply(other))
-      override def unsafeRun: Long                 = value1().unsafeRun + value2().unsafeRun * -1L
+      override def minus(other: Number): Number    = Successor(Successor(value1, value2), other)
+      override def multiply(other: Number): Number = Successor(value1.multiply(other), value2.multiply(other))
+      override def unsafeRun: Long                 = value1.unsafeRun + value2.unsafeRun * -1L
     }
 
   val One: Number = new Number {
-    override def minus(other: Number): Number    = Successor(() => One, () => other)
+    override def minus(other: Number): Number    = Successor(One, other)
     override def multiply(other: Number): Number = other
     override def unsafeRun: Long                 = 1
   }
 
-  val Zero: Number = Successor(() => One, () => One)
+  val Zero: Number = Successor(One, One)
 
   case class DecimalNumber(分子: Number, 分母: Number) {
     def bigDecimal: BigDecimal = BigDecimal(分子.unsafeRun) / BigDecimal(分母.unsafeRun)
