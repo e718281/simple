@@ -23,7 +23,14 @@ object RunTest1 {
     val result1: BigDecimal = BigDecimal(num1_1.unsafeRun) / BigDecimal(num1_2.unsafeRun)
     println(s"result1: ${num1.bigDecimal}, autal1: $result1")
 
-    val num2_1: Number      = num1_1.plus(num1_1).plus(num1_1).plus(num1_1).plus(num1_1).plus(num1_1).plus(One).plus(One)
+    val num2_1: Number = num1_1
+      .minus(Zero.minus(num1_1))
+      .minus(Zero.minus(num1_1))
+      .minus(Zero.minus(num1_1))
+      .minus(Zero.minus(num1_1))
+      .minus(Zero.minus(num1_1))
+      .minus(Zero.minus(One))
+      .minus(Zero.minus(One))
     val num2_2: Number      = Zero.minus(num1_2)
     val num2: DecimalNumber = DecimalNumber(分子 = num2_1, 分母 = num2_2)
     val result2: BigDecimal = BigDecimal(num2_1.unsafeRun) / BigDecimal(num2_2.unsafeRun)
