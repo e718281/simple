@@ -12,7 +12,7 @@ object Num71 { NumSelf =>
 
   val Successor: (Number, Number) => Number = (value1, value2) =>
     new Number {
-      override def minus(other: Number): Number    = Successor(Successor(value1, value2), other)
+      override def minus(other: Number): Number    = Successor(value1.minus(other), value2)
       override def multiply(other: Number): Number = Successor(value1.multiply(other), value2.multiply(other))
       override def unsafeRun: Long                 = value1.unsafeRun + value2.unsafeRun * -1L
     }
