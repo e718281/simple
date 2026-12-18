@@ -6,7 +6,6 @@ object Num63 { NumSelf =>
 
   trait Number {
     def minus(other: Number): Number
-    def plus(other: Number): Number = minus(Zero.minus(other))
     def multiply(other: Number): Number
     def unsafeRun: Long
   }

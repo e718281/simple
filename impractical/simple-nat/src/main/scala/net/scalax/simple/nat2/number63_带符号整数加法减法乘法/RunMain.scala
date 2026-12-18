@@ -26,7 +26,7 @@ object RunTest1 {
     val result3: Long = result1 * result2
     println(s"result3: $result3, actual3: ${num3.unsafeRun}")
 
-    val num4: Number  = num3.plus(num2)
+    val num4: Number  = num3.minus(Zero.minus(num2))
     val result4: Long = result3 + result2
     println(s"result4: $result4, actual4: ${num4.unsafeRun}")
 
